@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Love</title>
+    <!-- Updated Romantic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0b0102;
+            --velvet: #2b0307;
+            --champagne: #fad6a5;
+            --rose-gold: #e5b3a3;
+            --blush: #ffccd5;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Global Layout --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--midnight);
+            background: radial-gradient(circle at center, var(--velvet) 0%, var(--midnight) 100%);
+            color: var(--blush);
+            font-family: 'Quicksand', sans-serif; /* Simpler, softer body font */
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- New Swaying Heart Animation --- */
+        #emoji-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .rising-emoji {
+            position: absolute; bottom: -50px;
+            font-size: 24px; opacity: 0;
+            animation: swayRise 8s ease-in infinite;
+        }
+        @keyframes swayRise {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            50% { transform: translateY(-50vh) translateX(50px); opacity: 0.7; }
+            100% { transform: translateY(-110vh) translateX(-50px); opacity: 0; }
+        }
+
+        /* --- Page Logic --- */
+        .page {
+            display: none; min-height: 100vh; width: 100%;
+            max-width: 1100px; margin: 0 auto;
+            padding: 60px 20px; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative; z-index: 10; text-align: center;
+        }
+        .page.active { display: flex; animation: cinematicFade 1.5s ease; }
+
+        @keyframes cinematicFade {
+            0% { opacity: 0; filter: blur(15px); transform: scale(1.05); }
+            100% { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+
+        /* --- Updated Typography --- */
+        h1 { 
+            font-family: 'Lora', serif; 
+            font-size: clamp(2.2rem, 8vw, 3.8rem); 
+            letter-spacing: 1px; 
+            color: var(--champagne); 
+            margin-bottom: 15px; 
+            font-weight: 700;
+        }
+        .calligraphy { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: clamp(3.5rem, 10vw, 5.5rem); 
+            color: var(--rose-gold); 
+            line-height: 1.1; 
+        }
+        .subtitle { 
+            font-family: 'Lora', serif; 
+            font-style: italic; 
+            letter-spacing: 2px; 
+            color: var(--rose-gold); 
+            opacity: 0.9; 
+            margin-bottom: 30px; 
+        }
+
+        /* --- Rectangle Media Styles --- */
+        .rect-media {
+            width: 100%; max-width: 500px; aspect-ratio: 16 / 9;
+            border-radius: 4px; object-fit: cover;
+            border: 1px solid var(--rose-gold); box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            margin-bottom: 30px;
+        }
+
+        /* --- Luxury Buttons --- */
+        .btn-luxury {
+            background: transparent; color: var(--champagne);
+            border: 1px solid var(--champagne); padding: 16px 45px;
+            font-family: 'Lora', serif; letter-spacing: 3px;
+            cursor: pointer; transition: 0.5s; margin-top: 40px;
+            text-transform: uppercase; font-size: 0.8rem; font-weight: bold;
+        }
+        .btn-luxury:hover { background: var(--champagne); color: var(--midnight); box-shadow: 0 0 30px var(--champagne); }
+
+        /* --- Music Section --- */
+        .music-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; width: 100%; }
+        .music-card {
+            background: var(--glass); width: 100%; max-width: 200px;
+            border: 1px solid var(--glass); overflow: hidden; transition: 0.4s;
+            cursor: pointer; backdrop-filter: blur(10px);
+        }
+        .music-card:hover { border-color: var(--rose-gold); transform: translateY(-5px); }
+        .music-card img { width: 100%; height: 200px; object-fit: cover; opacity: 0.8; }
+        .music-card p { padding: 12px; font-family: 'Lora', serif; font-size: 0.85rem; color: var(--champagne); }
+        .music-card.playing { border: 2px solid var(--rose-gold); background: rgba(229, 179, 163, 0.1); }
+
+        /* --- Photo Gallery --- */
+        .photo-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+            width: 100%; max-width: 950px; margin-top: 20px;
+        }
+        @media (min-width: 768px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .photo-frame { background: var(--glass); padding: 12px; border: 1px solid rgba(229, 179, 163, 0.2); transition: 0.5s; }
+        .photo-frame img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+        .photo-cap { font-family: 'Great Vibes', cursive; font-size: 2.5rem; margin-top: 10px; color: var(--rose-gold); }
+        .photo-frame:hover { border-color: var(--rose-gold); transform: scale(1.03); }
+
+        /* --- THE LETTER UI --- */
+        .letter-card {
+            background: #1a0508; 
+            padding: 60px 40px; border: 1px solid var(--rose-gold);
+            width: 100%; max-width: 600px; position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            text-align: left;
+        }
+        #typewriter { 
+            font-family: fantasy;; 
+            font-size: 2.8rem; 
+            line-height: 1.3; 
+            color: var(--champagne); 
+            min-height: 250px;
+        }
+
+        /* --- Quiz Board --- */
+        .quiz-board { background: var(--glass); padding: 40px; border: 1px solid var(--rose-gold); width: 100%; max-width: 480px; backdrop-filter: blur(15px); }
+        .quiz-opt {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            background: transparent; border: 1px solid rgba(229, 179, 163, 0.3);
+            color: var(--blush); cursor: pointer; transition: 0.3s;
+            font-family: 'Quicksand', sans-serif; font-size: 0.9rem; font-weight: 600;
+        }
+        .quiz-opt:hover { background: var(--rose-gold); color: var(--midnight); }
+
+        /* --- FINAL SPECIAL SURPRISE --- */
+        .award-box {
+            background: transparent; border: 8px double var(--rose-gold);
+            padding: 60px 30px; width: 100%; max-width: 750px;
+            position: relative; animation: glow 3s infinite alternate;
+        }
+        @keyframes glow { from { box-shadow: 0 0 10px rgba(229, 179, 163, 0.2); } to { box-shadow: 0 0 40px rgba(229, 179, 163, 0.5); } }
+    </style>
+</head>
+<body>
+
+    <div id="emoji-bg"></div>
+    <audio id="bg-music" loop></audio>
+
+    <!-- PAGE 1: COVER -->
+    <div class="page active" id="p1">
+        <img src="https://i.pinimg.com/originals/f7/c3/4a/f7c34adfbfc3d04973846e23cc1ad79d.gif" class="rect-media" alt="Hearts">
+        <p class="subtitle">A Story Written in the Stars</p>
+        <h1 class="calligraphy">Happy Birthday</h1>
+        <h1>To My Love</h1>
+        <p style="margin-top: 10px; font-style: italic; opacity: 0.8; font-family: 'Lora', serif;">A journey through my heart, just for you...</p>
+        <button class="btn-luxury" onclick="nextPage(2)">Open My Gift</button>
+    </div>
+
+    <!-- PAGE 2: MUSIC -->
+    <div class="page" id="p2">
+        <p class="subtitle">Step I: Set the Atmosphere</p>
+        <h1>The Soundtracks That's Remind's me of us</h1>
+        <div class="music-grid">
+            <div class="music-card" id="m1" onclick="playSong('https://www.bensound.com/bensound-music/bensound-love.mp3', 'm1')">
+                <img src="https://i.pinimg.com/736x/58/ea/72/58ea72e634f2b2caee1e082eb537e8e3.jpg">
+                <p>At My Worst</p>
+            </div>
+            <div class="music-card" id="m2" onclick="playSong('https://www.bensound.com/bensound-music/bensound-tenderness.mp3', 'm2')">
+                <img src="https://i.pinimg.com/736x/4c/06/45/4c0645da88df0b250cd6a8ca12e6d5eb.jpg">
+                <p>Perfect</p>
+            </div>
+            <div class="music-card" id="m3" onclick="playSong('https://www.bensound.com/bensound-music/bensound-relaxing.mp3', 'm3')">
+                <img src="https://i.pinimg.com/736x/00/8e/79/008e7997c0dae8771df90365831336be.jpg">
+                <p>Until I Found You</p>
+            </div>
+        </div>
+        <button class="btn-luxury" onclick="nextPage(3)">View Our Scrapbook</button>
+    </div>
+
+    <!-- PAGE 3: PHOTOS -->
+    <div class="page" id="p3">
+        <p class="subtitle">Step II: Beautiful Memories</p>
+        <div class="photo-grid">
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/6c/d9/a8/6cd9a896e26ec3be5dfb28ba6f2c5c54.jpg"><p class="photo-cap">The beginning.</p></div>
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/e4/08/95/e40895ed66c3ef64411683779c5e2880.jpg"><p class="photo-cap">That smile.</p></div>
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/53/6c/35/536c352bd30d97f3dc3d7c44107fb839.jpg"><p class="photo-cap">Cozy moments.</p></div>
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/39/f3/c4/39f3c4ea92c2d109a3e993b2a3f0e585.jpg"><p class="photo-cap">Infinite love.</p></div>
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/b2/4d/4b/b24d4bbb49e0ae2066ce802b511056dc.jpg"><p class="photo-cap">My favorite view.</p></div>
+            <div class="photo-frame"><img src="https://i.pinimg.com/736x/97/6d/cf/976dcf9bca852c9257b87fc38ed9fd8b.jpg"><p class="photo-cap">Always you.</p></div>
+        </div>
+        <button class="btn-luxury" onclick="nextPage(4)">Read My Note</button>
+    </div>
+
+    <!-- PAGE 4: LETTER -->
+    <div class="page" id="p4">
+        <p class="subtitle">Step III: A Message for You</p>
+        <div class="letter-card">
+            <div id="typewriter"></div>
+        </div>
+        <button class="btn-luxury" onclick="nextPage(5)">One Last Thing</button>
+    </div>
+
+    <!-- PAGE 5: QUIZ -->
+    <div class="page" id="p5">
+        <p class="subtitle">Step IV: The Love Quiz</p>
+        <div class="quiz-board" id="quiz-box">
+            <h2 id="question" style="margin-bottom: 25px; font-family: 'Lora', serif; color: var(--champagne);">Finding Question...</h2>
+            <div id="options"></div>
+        </div>
+        <button class="btn-luxury" id="win-btn" style="display:none" onclick="nextPage(6)">Unlock Surprise</button>
+    </div>
+
+    <!-- PAGE 6: FINAL SURPRISE -->
+    <div class="page" id="p6">
+        <img src="https://i.pinimg.com/originals/48/34/b1/4834b1df7e7d900765c7190eea13d97f.gif" class="rect-media" style="margin-top: 15px; border: none; box-shadow: none;">
+        <div class="award-box">
+            <h2 class="calligraphy" style="font-size: 3.5rem;">Certificate of My Heart</h2>
+            <h1>The Owner of My World</h1>
+            <p style="margin: 20px 0; font-family: 'Lora', serif; font-style: italic; font-size: 1.25rem; color: var(--blush);">Presented to You, for stealing my heart and making every second of my existence a beautiful dream.</p>
+            <h1 class="calligraphy" style="font-size: 4.8rem;">I Love You! ❤️</h1>
+        </div>
+        
+        <button class="btn-luxury" onclick="nextPage(1)">Relive the Story</button>
+    </div>
+
+    <script>
+        // --- Navigation ---
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(n === 4) startTyping();
+            if(n === 5) initQuiz();
+        }
+
+        // --- Music Player ---
+        const player = document.getElementById('bg-music');
+        function playSong(url, id) {
+            player.src = url;
+            player.play().catch(e => console.log("User interaction required"));
+            document.querySelectorAll('.music-card').forEach(c => c.classList.remove('playing'));
+            document.getElementById(id).classList.add('playing');
+        }
+
+        // --- Improved Swaying Emojis Logic ---
+        function createEmoji() {
+            const container = document.getElementById('emoji-bg');
+            const emojis = ['❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️', '❤️'];
+            const e = document.createElement('div');
+            e.className = 'rising-emoji';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const startPos = Math.random() * 100;
+            e.style.left = startPos + 'vw';
+            
+            // Randomize speed and delay
+            const duration = 5 + Math.random() * 4;
+            e.style.animationDuration = duration + 's';
+            
+            container.appendChild(e);
+            setTimeout(() => e.remove(), duration * 10000);
+        }
+        setInterval(createEmoji, 500);
+
+        // --- Typing Letter Logic ---
+        const message = "To My Everything,\n\nI built this space because words alone aren't enough to describe how special you are to me. You are my home, my laughter, and my favorite adventure.\n\nThank you for choosing me every single day. Happy Birthday, my beautiful love.\n\nForever Yours, \nMe.";
+        let i = 0;
+        function startTyping() {
+            const target = document.getElementById('typewriter');
+            if(i === 0) {
+                target.innerHTML = "";
+                typing();
+            }
+        }
+        function typing() {
+            if (i < message.length) {
+                document.getElementById('typewriter').innerHTML += message.charAt(i) === '\n' ? '<br>' : message.charAt(i);
+                i++;
+                setTimeout(typing, 50);
+            }
+        }
+
+        // --- Love Quiz Logic ---
+        const quizData = [
+            { q: "What is my absolute favorite thing about you?", o: ["Your Smile", "Your Heart", "Everything", "Your Kindness"], a: 2 },
+            { q: "Where is my favorite place in the world?", o: ["Paris", "The Mountains", "Wherever you are", "The Beach"], a: 2 },
+            { q: "How much do I love you?", o: ["A lot", "100%", "Infinity", "More than words say"], a: 3 }
+        ];
+        let qIndex = 0;
+        function initQuiz() {
+            qIndex = 0;
+            document.getElementById('win-btn').style.display = 'none';
+            showQuestion();
+        }
+        function showQuestion() {
+            if(qIndex >= quizData.length) {
+                document.getElementById('quiz-box').innerHTML = "<h2 class='calligraphy' style='font-size:3rem;'>You hold the key to my heart! ❤️</h2>";
+                document.getElementById('win-btn').style.display = 'inline-block';
+                return;
+            }
+            const data = quizData[qIndex];
+            document.getElementById('question').innerText = data.q;
+            const optDiv = document.getElementById('options');
+            optDiv.innerHTML = '';
+            data.o.forEach((opt, idx) => {
+                const b = document.createElement('button');
+                b.className = 'quiz-opt';
+                b.innerText = opt;
+                b.onclick = () => {
+                    if(idx === data.a) { qIndex++; showQuestion(); }
+                    else { 
+                        b.innerText = "Try again, Love!"; 
+                        setTimeout(() => b.innerText = opt, 1000); 
+                    }
+                };
+                optDiv.appendChild(b);
+            });
+        }
+    </script>
+</body>
+</html>
